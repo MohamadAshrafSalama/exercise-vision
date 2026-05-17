@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+data/
+*.h5
+*.pkl
+.DS_Store
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/

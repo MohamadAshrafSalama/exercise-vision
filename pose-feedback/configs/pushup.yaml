@@ -1,0 +1,30 @@
+# Push-up exercise configuration
+exercise_name: pushup
+detection_confidence: 0.5
+tracking_confidence: 0.5
+smoothing_window: 5
+window_size: 60
+error_display_frames: 30
+
+joint_triplets:
+  - [1, 3, 5]    # left shoulder-elbow-wrist
+  - [2, 4, 6]    # right shoulder-elbow-wrist
+  - [1, 7, 9]    # left shoulder-hip-knee
+  - [2, 8, 10]   # right shoulder-hip-knee
+
+rep_joint: [1, 3, 5]
+rep_angle_range: [50, 160]
+
+angle_thresholds:
+  elbow_flare_max: 75
+  body_sag_min: 165
+
+error_classes:
+  - elbow_flare
+  - hip_sag
+  - hip_pike
+  - incomplete_range
+  - head_drop
+  - asymmetric_arms
+
+error_threshold: 0.5

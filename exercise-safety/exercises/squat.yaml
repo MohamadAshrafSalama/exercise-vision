@@ -1,0 +1,49 @@
+exercise: squat
+description: Barbell back squat form analysis
+
+rep_tracking:
+  joint: left_knee
+  down_threshold: 100
+  up_threshold: 155
+
+error_rules:
+  - type: knee_valgus
+    threshold: 25
+    message: "Knees caving inward - push knees out"
+    severity: danger
+
+  - type: depth_check
+    joint: left_knee
+    min_angle: 105
+    message: "Squat depth insufficient - go lower"
+    severity: info
+
+  - type: torso_lean
+    threshold: 50
+    message: "Excessive forward lean - keep chest up"
+    severity: warning
+
+  - type: angle_threshold
+    joint: left_knee
+    threshold: 60
+    direction: below
+    error_name: knee_overtravel
+    message: "Knee angle too acute - potential strain"
+    severity: danger
+
+  - type: angle_threshold
+    joint: right_knee
+    threshold: 60
+    direction: below
+    error_name: knee_overtravel
+    message: "Knee angle too acute - potential strain"
+    severity: danger
+
+  - type: alignment
+    part_a: left_knee
+    part_b: left_ankle
+    axis: x
+    threshold: 40
+    message: "Knee tracking past toes excessively"
+    severity: warning
+

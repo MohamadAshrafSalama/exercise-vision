@@ -1,0 +1,47 @@
+exercise: pushup
+description: Push-up form analysis
+
+rep_tracking:
+  joint: left_elbow
+  down_threshold: 100
+  up_threshold: 155
+
+error_rules:
+  - type: angle_threshold
+    joint: left_hip
+    threshold: 155
+    direction: above
+    error_name: hip_sag
+    message: "Hips sagging - engage core"
+    severity: danger
+
+  - type: angle_threshold
+    joint: left_hip
+    threshold: 130
+    direction: below
+    error_name: hip_pike
+    message: "Hips piking up - flatten body"
+    severity: warning
+
+  - type: depth_check
+    joint: left_elbow
+    min_angle: 110
+    message: "Insufficient depth - lower chest further"
+    severity: info
+
+  - type: alignment
+    part_a: left_wrist
+    part_b: left_shoulder
+    axis: x
+    threshold: 50
+    message: "Hands too far forward - align under shoulders"
+    severity: warning
+
+  - type: angle_threshold
+    joint: left_elbow
+    threshold: 40
+    direction: below
+    error_name: elbow_overflare
+    message: "Elbows flaring out too much"
+    severity: warning
+

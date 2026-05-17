@@ -1,0 +1,44 @@
+# Squat exercise configuration
+exercise_name: squat
+detection_confidence: 0.5
+tracking_confidence: 0.5
+smoothing_window: 5
+window_size: 60
+error_display_frames: 30
+
+# Joint triplets for angle computation (indices into LANDMARK_NAMES)
+# left_hip(7) - left_knee(9) - left_ankle(11)
+# right_hip(8) - right_knee(10) - right_ankle(12)
+# left_shoulder(1) - left_hip(7) - left_knee(9)
+# right_shoulder(2) - right_hip(8) - right_knee(10)
+# left_hip(7) - left_ankle(11) - left_heel(13)
+joint_triplets:
+  - [7, 9, 11]
+  - [8, 10, 12]
+  - [1, 7, 9]
+  - [2, 8, 10]
+  - [7, 11, 13]
+
+# Rep detection joint (hip-knee-ankle)
+rep_joint: [7, 9, 11]
+rep_angle_range: [60, 160]
+
+# Angle thresholds for rule-based checks
+angle_thresholds:
+  knee_valgus_max: 170
+  knee_over_toe_min: 70
+  hip_depth_min: 80
+  back_lean_max: 45
+
+# Form error classes
+error_classes:
+  - knee_valgus
+  - knee_over_toes
+  - insufficient_depth
+  - excessive_forward_lean
+  - heel_rise
+  - asymmetric_weight
+  - rounded_back
+  - knees_caving_in
+
+error_threshold: 0.5

@@ -1,0 +1,37 @@
+exercise: plank
+description: Plank hold form analysis
+
+rep_tracking:
+  joint: left_elbow
+  down_threshold: 80
+  up_threshold: 170
+
+error_rules:
+  - type: angle_threshold
+    joint: left_hip
+    threshold: 160
+    direction: above
+    error_name: hip_sag
+    message: "Hips sagging - tighten core"
+    severity: danger
+
+  - type: angle_threshold
+    joint: left_hip
+    threshold: 140
+    direction: below
+    error_name: hip_pike
+    message: "Hips piking - lower into straight line"
+    severity: warning
+
+  - type: angle_threshold
+    joint: left_shoulder
+    threshold: 70
+    direction: below
+    error_name: shoulder_collapse
+    message: "Shoulders collapsing - push ground away"
+    severity: warning
+
+  - type: torso_lean
+    threshold: 55
+    message: "Body not aligned - maintain straight line"
+    severity: warning

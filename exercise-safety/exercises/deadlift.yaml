@@ -1,0 +1,46 @@
+exercise: deadlift
+description: Conventional deadlift form analysis
+
+rep_tracking:
+  joint: left_hip
+  down_threshold: 110
+  up_threshold: 160
+
+error_rules:
+  - type: torso_lean
+    threshold: 65
+    message: "Back rounding detected - maintain neutral spine"
+    severity: danger
+
+  - type: angle_threshold
+    joint: left_hip
+    threshold: 70
+    direction: below
+    error_name: excessive_hip_flexion
+    message: "Excessive hip flexion - hinge at hips"
+    severity: warning
+
+  - type: angle_threshold
+    joint: left_knee
+    threshold: 140
+    direction: above
+    error_name: stiff_leg
+    message: "Legs too straight - slight knee bend needed"
+    severity: warning
+
+  - type: alignment
+    part_a: left_shoulder
+    part_b: left_ankle
+    axis: x
+    threshold: 60
+    message: "Shoulders too far forward of midfoot"
+    severity: warning
+
+  - type: angle_threshold
+    joint: left_shoulder
+    threshold: 30
+    direction: below
+    error_name: arm_bend
+    message: "Arms bending - keep arms straight"
+    severity: warning
+

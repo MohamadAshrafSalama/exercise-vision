@@ -1,0 +1,9 @@
+mediapipe>=0.8.7
+onnxruntime>=1.8.0
+torch>=1.9.0
+torchvision>=0.10.0
+opencv-python>=4.5.3
+numpy>=1.21.0
+pyyaml>=5.4
+scikit-learn>=0.24
+tqdm>=4.62

@@ -1,0 +1,40 @@
+exercise: lunge
+description: Forward lunge form analysis
+
+rep_tracking:
+  joint: left_knee
+  down_threshold: 100
+  up_threshold: 160
+
+error_rules:
+  - type: angle_threshold
+    joint: left_knee
+    threshold: 75
+    direction: below
+    error_name: knee_overflexion
+    message: "Front knee angle too acute"
+    severity: danger
+
+  - type: knee_valgus
+    threshold: 20
+    message: "Knee caving inward - align with toes"
+    severity: danger
+
+  - type: torso_lean
+    threshold: 35
+    message: "Leaning forward - keep torso upright"
+    severity: warning
+
+  - type: depth_check
+    joint: left_knee
+    min_angle: 110
+    message: "Lunge depth insufficient"
+    severity: info
+
+  - type: alignment
+    part_a: left_knee
+    part_b: left_ankle
+    axis: x
+    threshold: 35
+    message: "Front knee past toes"
+    severity: warning

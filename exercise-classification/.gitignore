@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (too large for git)
+data/raw_videos/
+data/processed/
+*.mp4
+*.avi
+*.mov
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+*.h5
+
+# Logs
+logs/
+*.log
+
+# Weights and Biases
+wandb/
+
+# Temporary
+*.tmp
+*.bak

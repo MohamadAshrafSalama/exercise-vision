@@ -1,0 +1,33 @@
+# Deadlift exercise configuration
+exercise_name: deadlift
+detection_confidence: 0.5
+tracking_confidence: 0.5
+smoothing_window: 5
+window_size: 60
+error_display_frames: 30
+
+joint_triplets:
+  - [1, 7, 9]    # left shoulder-hip-knee
+  - [2, 8, 10]   # right shoulder-hip-knee
+  - [7, 9, 11]   # left hip-knee-ankle
+  - [8, 10, 12]  # right hip-knee-ankle
+  - [3, 1, 7]    # left elbow-shoulder-hip
+
+rep_joint: [1, 7, 9]
+rep_angle_range: [70, 170]
+
+angle_thresholds:
+  back_rounding_min: 160
+  lockout_hip_min: 170
+  knee_tracking_max: 175
+
+error_classes:
+  - rounded_lower_back
+  - rounded_upper_back
+  - bar_drift
+  - incomplete_lockout
+  - hyperextension
+  - asymmetric_pull
+  - jerking_motion
+
+error_threshold: 0.5
